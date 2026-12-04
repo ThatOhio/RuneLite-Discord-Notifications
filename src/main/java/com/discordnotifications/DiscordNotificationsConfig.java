@@ -886,7 +886,7 @@ public interface DiscordNotificationsConfig extends Config
 	String messageTemplatesConfig = "messageTemplatesConfig";
 
 	@ConfigItem(
-		keyName = "screenshotMessage",
+		keyName = "screenshotTemplate",
 		name = "Screenshot Message",
 		description = "Sent when you press the screenshot hotkey. Use $name.",
 		section = messageTemplatesConfig,
@@ -894,11 +894,11 @@ public interface DiscordNotificationsConfig extends Config
 	)
 	default String screenshotMessage()
 	{
-		return "$name just received a rare drop";
+		return "**$name** just received a rare drop";
 	}
 
 	@ConfigItem(
-		keyName = "levelTemplate",
+		keyName = "levelTemplateV2",
 		name = "Level Message",
 		description = "Sent when you level up. Use $name, $skills (like Attack to 70 and Strength to 72), $total, $totalXp and $combat. $skill and $level only give the first skill.",
 		section = messageTemplatesConfig,
@@ -906,11 +906,11 @@ public interface DiscordNotificationsConfig extends Config
 	)
 	default String levelMessage()
 	{
-		return "$name leveled $skills - Total Level: $total";
+		return "**$name** leveled **$skills** - Total Level: $total";
 	}
 
 	@ConfigItem(
-		keyName = "questMessage",
+		keyName = "questTemplate",
 		name = "Quest Message",
 		description = "Sent when you finish a quest. Use $name, $quest, $qp, $qpMax, $completed, $totalQuests and $progress (like: (44/293 QP)). The numbers are blank if the game hasn't sent them.",
 		section = messageTemplatesConfig,
@@ -918,11 +918,11 @@ public interface DiscordNotificationsConfig extends Config
 	)
 	default String questMessage()
 	{
-		return "$name has just completed: $quest$progress";
+		return "**$name** has just completed: **$quest**$progress";
 	}
 
 	@ConfigItem(
-		keyName = "deathMessage",
+		keyName = "deathTemplate",
 		name = "Death Message",
 		description = "Sent when you die and we can't tell what killed you. Use $name.",
 		section = messageTemplatesConfig,
@@ -930,11 +930,11 @@ public interface DiscordNotificationsConfig extends Config
 	)
 	default String deathMessage()
 	{
-		return "$name has just died!";
+		return "**$name** has just died!";
 	}
 
 	@ConfigItem(
-		keyName = "deathNpcMessage",
+		keyName = "deathNpcTemplate",
 		name = "Death Message (NPC)",
 		description = "Sent when an NPC kills you. Use $name and $killer.",
 		section = messageTemplatesConfig,
@@ -942,11 +942,11 @@ public interface DiscordNotificationsConfig extends Config
 	)
 	default String deathNpcMessage()
 	{
-		return "$name has just been killed by $killer!";
+		return "**$name** has just been killed by **$killer**!";
 	}
 
 	@ConfigItem(
-		keyName = "deathPvpMessage",
+		keyName = "deathPvpTemplate",
 		name = "Death Message (PvP)",
 		description = "Sent when another player kills you. Use $name and $killer.",
 		section = messageTemplatesConfig,
@@ -954,11 +954,11 @@ public interface DiscordNotificationsConfig extends Config
 	)
 	default String deathPvpMessage()
 	{
-		return "$name has just been PKed by $killer!";
+		return "**$name** has just been PKed by **$killer**!";
 	}
 
 	@ConfigItem(
-		keyName = "clueMessage",
+		keyName = "clueTemplate",
 		name = "Clue Message",
 		description = "Sent when you finish a clue scroll. Use $name, $tier, $count (how many of that tier you've done), $items and $value.",
 		section = messageTemplatesConfig,
@@ -966,11 +966,11 @@ public interface DiscordNotificationsConfig extends Config
 	)
 	default String clueMessage()
 	{
-		return "$name has just completed a clue scroll ($tier #$count) worth $value gp: $items";
+		return "**$name** has just completed a clue scroll ($tier #$count) worth **$value** gp: $items";
 	}
 
 	@ConfigItem(
-		keyName = "petTemplate",
+		keyName = "petTemplateV2",
 		name = "Pet Message",
 		description = "Sent when you get a pet. Use $name, $pet, $source, $from (like: from Zulrah), $kc (like: (KC 1,234)), $milestone (like: at 5,000,000 XP, only used when there's no $kc) and $duplicate. Put $from, $kc, $milestone and $duplicate straight after another word, they add their own space and are blank when unknown.",
 		section = messageTemplatesConfig,
@@ -978,11 +978,11 @@ public interface DiscordNotificationsConfig extends Config
 	)
 	default String petMessage()
 	{
-		return "$name just got a pet: $pet$from$kc$milestone$duplicate";
+		return "**$name** just got a pet: **$pet**$from$kc$milestone$duplicate";
 	}
 
 	@ConfigItem(
-		keyName = "collectionLogMessage",
+		keyName = "collectionLogTemplate",
 		name = "Collection log Message",
 		description = "Sent when you fill a collection log slot. Use $name, $entry, $completed, $total, $progress (like: (123/1,692)), $rank, $source, $from (like: from Zulrah) and $kc (like: (KC 1,234)). Put $progress, $from and $kc straight after another word, they add their own space. The counts are blank if the game hasn't sent them yet, opening the Character Summary tab fixes that. $source, $from and $kc are blank if the item didn't come from a drop in the last 30 seconds. $rank is blank until you reach Bronze. Reaching a new rank adds its own line to the post.",
 		section = messageTemplatesConfig,
@@ -990,11 +990,11 @@ public interface DiscordNotificationsConfig extends Config
 	)
 	default String collectionLogMessage()
 	{
-		return "$name added $entry to their collection log$progress$from$kc";
+		return "**$name** added **$entry** to their collection log$progress$from$kc";
 	}
 
 	@ConfigItem(
-		keyName = "combatAchievementsMessage",
+		keyName = "combatAchievementsTemplate",
 		name = "Combat Achievement Message",
 		description = "Sent when you finish a combat task. Use $name, $task, $tier, $points (what the task was worth), $totalPoints and $tierUnlocked (like: and unlocked the Hard tier). Put $tierUnlocked straight after another word, it adds its own space and is blank unless the task got you to a new tier.",
 		section = messageTemplatesConfig,
@@ -1002,11 +1002,11 @@ public interface DiscordNotificationsConfig extends Config
 	)
 	default String combatAchievementsMessage()
 	{
-		return "$name has just completed a combat achievement: $task ($tier)$tierUnlocked";
+		return "**$name** has just completed a combat achievement: **$task** ($tier)$tierUnlocked";
 	}
 
 	@ConfigItem(
-		keyName = "lootTemplate",
+		keyName = "lootTemplateV2",
 		name = "Loot Message",
 		description = "Sent when you get a valuable drop. Use $name, $items (only the stacks that passed your loot filters), $value (the whole drop), $source and $kc (like: (KC 1,234)). Put $kc straight after another word, it adds its own space and is blank if the kill count isn't known.",
 		section = messageTemplatesConfig,
@@ -1014,11 +1014,11 @@ public interface DiscordNotificationsConfig extends Config
 	)
 	default String lootMessage()
 	{
-		return "$name has just received $items from $source$kc";
+		return "**$name** has just received **$items** from $source$kc";
 	}
 
 	@ConfigItem(
-		keyName = "diaryMessage",
+		keyName = "diaryTemplate",
 		name = "Achievement Diary Message",
 		description = "Sent when you finish an achievement diary. Use $name, $area, $difficulty, $totalDiaries (how many you've finished across every area and difficulty), $tasksComplete and $tasksTotal (tasks across every area), $areaTasksComplete and $areaTasksTotal (tasks in this area).",
 		section = messageTemplatesConfig,
@@ -1026,7 +1026,7 @@ public interface DiscordNotificationsConfig extends Config
 	)
 	default String diaryMessage()
 	{
-		return "$name has just completed the $difficulty $area diary - Total diaries: $totalDiaries";
+		return "**$name** has just completed the **$difficulty $area** diary - Total diaries: $totalDiaries";
 	}
 
 	@ConfigItem(
@@ -1038,7 +1038,7 @@ public interface DiscordNotificationsConfig extends Config
 	)
 	default String killCountMessage()
 	{
-		return "$name has just beaten $boss$kc$time$pb$party";
+		return "**$name** has just beaten **$boss**$kc$time$pb$party";
 	}
 
 	@ConfigItem(
@@ -1050,11 +1050,11 @@ public interface DiscordNotificationsConfig extends Config
 	)
 	default String personalBestMessage()
 	{
-		return "$name has just set a new personal best at $boss$kc$time$party";
+		return "**$name** has just set a new personal best at **$boss**$kc$time$party";
 	}
 
 	@ConfigItem(
-		keyName = "leaguesAreaMessage",
+		keyName = "leaguesAreaTemplate",
 		name = "Leagues Area Message",
 		description = "Sent when you unlock a Leagues area. Use $name and $area.",
 		section = messageTemplatesConfig,
@@ -1062,11 +1062,11 @@ public interface DiscordNotificationsConfig extends Config
 	)
 	default String leaguesAreaMessage()
 	{
-		return "$name has just unlocked a new area: $area";
+		return "**$name** has just unlocked a new area: **$area**";
 	}
 
 	@ConfigItem(
-		keyName = "leaguesRelicMessage",
+		keyName = "leaguesRelicTemplate",
 		name = "Leagues Relic Message",
 		description = "Sent when you unlock a Leagues relic. Use $name, $relic and $relicTier (like: (Tier 3)). Put $relicTier straight after another word, it adds its own space.",
 		section = messageTemplatesConfig,
@@ -1074,11 +1074,11 @@ public interface DiscordNotificationsConfig extends Config
 	)
 	default String leaguesRelicMessage()
 	{
-		return "$name has just unlocked a new relic: $relic$relicTier";
+		return "**$name** has just unlocked a new relic: **$relic**$relicTier";
 	}
 
 	@ConfigItem(
-		keyName = "leaguesMasteryMessage",
+		keyName = "leaguesMasteryTemplate",
 		name = "Leagues Mastery Message",
 		description = "Sent when you unlock a Leagues combat mastery. Use $name and $mastery.",
 		section = messageTemplatesConfig,
@@ -1086,11 +1086,11 @@ public interface DiscordNotificationsConfig extends Config
 	)
 	default String leaguesMasteryMessage()
 	{
-		return "$name has just unlocked a new combat mastery: $mastery";
+		return "**$name** has just unlocked a new combat mastery: **$mastery**";
 	}
 
 	@ConfigItem(
-		keyName = "leaguesTaskMessage",
+		keyName = "leaguesTaskTemplate",
 		name = "Leagues Task Message",
 		description = "Sent when you finish a Leagues task. Use $name, $task, $tier and $trophy (like: , unlocking the Rune trophy). Put $trophy straight after another word, it adds its own comma. It's blank unless that task earned you a new trophy.",
 		section = messageTemplatesConfig,
@@ -1098,6 +1098,6 @@ public interface DiscordNotificationsConfig extends Config
 	)
 	default String leaguesTaskMessage()
 	{
-		return "$name has just completed a Leagues task: $task ($tier)$trophy";
+		return "**$name** has just completed a Leagues task: **$task** ($tier)$trophy";
 	}
 }

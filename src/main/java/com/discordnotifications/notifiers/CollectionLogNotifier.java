@@ -183,7 +183,7 @@ public class CollectionLogNotifier extends BaseNotifier
 		{
 			send(Notification.builder()
 				.type(NotificationType.COLLECTION_LOG_RANK)
-				.text("$name has just reached " + rankUp + " rank in the collection log")
+				.text("**$name** has just reached **" + rankUp + "** rank in the collection log")
 				.build());
 		}
 	}

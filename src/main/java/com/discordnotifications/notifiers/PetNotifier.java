@@ -28,7 +28,7 @@ public class PetNotifier extends BaseNotifier
 		Pattern.compile("Untradeable drop: (.+)"),
 		Pattern.compile("New item added to your collection log: (.+)"));
 
-	private static final String NO_NAME_MESSAGE = "$name just got a pet$from$kc!$duplicate";
+	private static final String NO_NAME_MESSAGE = "**$name** just got a pet$from$kc!$duplicate";
 	private static final int MAX_WAIT_TICKS = 5;
 
 	// Other untradeables can drop during the wait, "Pet ..." names are matched by prefix

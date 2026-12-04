@@ -101,7 +101,7 @@ public class PetNotifierTest
 	public void noNameFallsBackAndLeavesTheTemplateForTheQueue()
 	{
 		play(FOLLOWED);
-		assertEquals("Bob just got a pet!", posted().getText());
+		assertEquals("**Bob** just got a pet!", posted().getText());
 		assertEquals(TEMPLATE, posted().getNamedText());
 	}
 
@@ -111,7 +111,7 @@ public class PetNotifierTest
 		when(killCountService.getRecentPetDrop()).thenReturn(new KillCountService.Drop("Zulrah", LootRecordType.NPC, Collections.emptyList(), Instant.now()));
 		when(killCountService.getKillCount(LootRecordType.NPC, "Zulrah")).thenReturn(50);
 		play(FOLLOWED);
-		assertEquals("Bob just got a pet from Zulrah (KC 50)!", posted().getText());
+		assertEquals("**Bob** just got a pet from Zulrah (KC 50)!", posted().getText());
 	}
 
 	@Test
@@ -128,7 +128,7 @@ public class PetNotifierTest
 	{
 		when(config.notifyDuplicatePets()).thenReturn(true);
 		play(WOULD_HAVE_BEEN);
-		assertEquals("Bob just got a pet! (would have been followed)", posted().getText());
+		assertEquals("**Bob** just got a pet! (would have been followed)", posted().getText());
 		assertNull(posted().getNamedText());
 	}
 
