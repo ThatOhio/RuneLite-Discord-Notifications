@@ -5,10 +5,15 @@ import com.discordnotifications.KillCountService;
 import com.discordnotifications.NotificationType;
 import com.google.common.collect.ImmutableMap;
 import lombok.Value;
+import net.runelite.api.gameval.InterfaceID;
+import net.runelite.api.gameval.VarClientID;
 import net.runelite.api.gameval.VarbitID;
+import net.runelite.api.widgets.Widget;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Matcher;
@@ -21,18 +26,23 @@ public class KillCountNotifier extends BaseNotifier
 	private static final String NEW_BEST = "(new personal best)";
 	private static final String RAID_COMPLETE = "Congratulations - your raid is complete!";
 	private static final String TOB = "Theatre of Blood";
+	private static final String TOA = "Tombs of Amascut";
+	private static final String COX = "Chambers of Xeric";
+	private static final String TFA = "Fractured Archive";
 	private static final int MAX_WAIT_TICKS = 10;
 
 	@Inject
 	private KillCountService killCountService;
 
 	private Kill pending;
+	private List<String> party;
 	private int ticksWaited;
 
 	@Override
 	public void reset()
 	{
 		pending = null;
+		party = null;
 		ticksWaited = 0;
 	}
 
@@ -42,6 +52,10 @@ public class KillCountNotifier extends BaseNotifier
 		if (parsed != null)
 		{
 			pending = pending == null ? parsed : pending.merge(parsed);
+		}
+		if (kc != null)
+		{
+			party = raidParty(kc.getBoss());
 		}
 	}
 
@@ -82,8 +96,62 @@ public class KillCountNotifier extends BaseNotifier
 		}
 
 		send(NotificationType.KILL_COUNT, best ? config.personalBestMessage() : config.killCountMessage(),
-			placeholders(kill, resolvePb(kill)),
+			placeholders(kill, resolvePb(kill), party),
 			config.sendKillCountScreenshot());
+	}
+
+	private List<String> raidParty(String boss)
+	{
+		if (boss.startsWith(COX))
+		{
+			return coxParty();
+		}
+		if (boss.startsWith(TOB))
+		{
+			return varcNames(VarClientID.TOB_CLIENT_NAME0, 5);
+		}
+		if (boss.startsWith(TOA))
+		{
+			return varcNames(VarClientID.TOA_CLIENT_NAME0, 8);
+		}
+		if (boss.startsWith(TFA))
+		{
+			return varcNames(VarClientID.TFA_CLIENT_NAME0, 8);
+		}
+		return null;
+	}
+
+	private List<String> varcNames(int first, int slots)
+	{
+		List<String> names = new ArrayList<>();
+		for (int i = 0; i < slots; i++)
+		{
+			String name = sanitize(client.getVarcStrValue(first + i));
+			if (!name.isEmpty())
+			{
+				names.add(name);
+			}
+		}
+		return names;
+	}
+
+	private List<String> coxParty()
+	{
+		List<String> names = new ArrayList<>();
+		Widget list = client.getWidget(InterfaceID.RaidsSidepanel.LIST);
+		Widget[] rows = list == null ? null : list.getChildren();
+		if (rows != null)
+		{
+			for (Widget row : rows)
+			{
+				String name = sanitize(row.getName());
+				if (!name.isEmpty())
+				{
+					names.add(name);
+				}
+			}
+		}
+		return names;
 	}
 
 	private String resolvePb(Kill kill)
@@ -159,13 +227,17 @@ public class KillCountNotifier extends BaseNotifier
 		return precise ? time + String.format(Locale.ROOT, ".%02d", hundredths % 100) : time;
 	}
 
-	static Map<String, String> placeholders(Kill kill, String pb)
+	static Map<String, String> placeholders(Kill kill, String pb, List<String> party)
 	{
-		return ImmutableMap.of(
-			"boss", kill.getBoss(),
-			"kc", KillCountService.kcText(kill.getCount()),
-			"time", kill.getTime() == null ? "" : " in " + kill.getTime(),
-			"pb", pb == null ? "" : " (PB " + pb + ")");
+		boolean hasParty = party != null && !party.isEmpty();
+		return ImmutableMap.<String, String>builder()
+			.put("boss", kill.getBoss())
+			.put("kc", KillCountService.kcText(kill.getCount()))
+			.put("time", kill.getTime() == null ? "" : " in " + kill.getTime())
+			.put("pb", pb == null ? "" : " (PB " + pb + ")")
+			.put("party", !hasParty ? "" : party.size() == 1 ? " (solo)" : " (team of " + party.size() + ")")
+			.put("partyNames", hasParty ? String.join(", ", party) : "")
+			.build();
 	}
 
 	@Value

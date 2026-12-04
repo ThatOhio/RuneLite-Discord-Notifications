@@ -1030,19 +1030,19 @@ public interface DiscordNotificationsConfig extends Config
 	}
 
 	@ConfigItem(
-		keyName = "killCountMessage",
+		keyName = "killCountTemplate",
 		name = "Boss Kill Message",
-		description = "Sent on a kill count milestone or first kill. Use $name, $boss, $kc (like: (KC 1,234)), $time (like: in 1:23.40) and $pb (like: (PB 1:02.40)). Put $kc, $time and $pb straight after another word, they add their own space. $time is blank if the boss doesn't give one, $pb is blank if your best isn't known.",
+		description = "Sent on a kill count milestone or first kill. Use $name, $boss, $kc (like: (KC 1,234)), $time (like: in 1:23.40), $pb (like: (PB 1:02.40)) and $party (like: (team of 3)). Put $kc, $time, $pb and $party straight after another word, they add their own space. $time is blank if the boss doesn't give one, $pb is blank if your best isn't known. $partyNames lists everyone in the raid. $party and $partyNames are blank outside raids.",
 		section = messageTemplatesConfig,
 		position = 10
 	)
 	default String killCountMessage()
 	{
-		return "$name has just beaten $boss$kc$time$pb";
+		return "$name has just beaten $boss$kc$time$pb$party";
 	}
 
 	@ConfigItem(
-		keyName = "personalBestMessage",
+		keyName = "personalBestTemplate",
 		name = "Personal Best Message",
 		description = "Sent when you beat your best time. Uses the same placeholders as Boss Kill Message, except $pb is always blank because this kill is the best.",
 		section = messageTemplatesConfig,
@@ -1050,7 +1050,7 @@ public interface DiscordNotificationsConfig extends Config
 	)
 	default String personalBestMessage()
 	{
-		return "$name has just set a new personal best at $boss$kc$time";
+		return "$name has just set a new personal best at $boss$kc$time$party";
 	}
 
 	@ConfigItem(

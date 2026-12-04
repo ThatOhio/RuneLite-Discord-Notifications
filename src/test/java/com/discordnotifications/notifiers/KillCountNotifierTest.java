@@ -5,6 +5,9 @@ import com.discordnotifications.Template;
 import com.discordnotifications.notifiers.KillCountNotifier.Kill;
 import org.junit.Test;
 
+import java.util.Collections;
+import java.util.List;
+
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
@@ -109,21 +112,33 @@ public class KillCountNotifierTest
 	public void rendersPlaceholders()
 	{
 		assertEquals("Zulrah (KC 1,234) in 0:56.50",
-			Template.render("$boss$kc$time", KillCountNotifier.placeholders(new Kill("Zulrah", 1234, "0:56.50", true, null), null)));
+			Template.render("$boss$kc$time", KillCountNotifier.placeholders(new Kill("Zulrah", 1234, "0:56.50", true, null), null, null)));
 	}
 
 	@Test
 	public void missingTimeLeavesNothingBehind()
 	{
 		assertEquals("Zulrah (KC 50)!",
-			Template.render("$boss$kc$time!", KillCountNotifier.placeholders(new Kill("Zulrah", 50, null, false, null), null)));
+			Template.render("$boss$kc$time!", KillCountNotifier.placeholders(new Kill("Zulrah", 50, null, false, null), null, null)));
 	}
 
 	@Test
 	public void rendersPersonalBest()
 	{
 		assertEquals("Zulrah (KC 500) in 1:12 (PB 0:58)",
-			Template.render("$boss$kc$time$pb", KillCountNotifier.placeholders(new Kill("Zulrah", 500, "1:12", false, "0:58"), "0:58")));
+			Template.render("$boss$kc$time$pb", KillCountNotifier.placeholders(new Kill("Zulrah", 500, "1:12", false, "0:58"), "0:58", null)));
+	}
+
+	@Test
+	public void rendersParty()
+	{
+		Kill kill = new Kill("Fractured Archive", 428, "20:12.00", true, null);
+		String template = "$boss$time$party: $partyNames";
+		assertEquals("Fractured Archive in 20:12.00: ", Template.render(template, KillCountNotifier.placeholders(kill, null, null)));
+		assertEquals("Fractured Archive in 20:12.00: ", Template.render(template, KillCountNotifier.placeholders(kill, null, Collections.emptyList())));
+		assertEquals("Fractured Archive in 20:12.00 (solo): Bob", Template.render(template, KillCountNotifier.placeholders(kill, null, List.of("Bob"))));
+		assertEquals("Fractured Archive in 20:12.00 (team of 3): Bob, Kidney Letics, Zezima",
+			Template.render(template, KillCountNotifier.placeholders(kill, null, List.of("Bob", "Kidney Letics", "Zezima"))));
 	}
 
 	@Test
