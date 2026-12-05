@@ -13,6 +13,7 @@ import net.runelite.client.events.NpcLootReceived;
 import net.runelite.client.events.PlayerLootReceived;
 import net.runelite.client.events.ServerNpcLoot;
 import net.runelite.client.game.ItemStack;
+import net.runelite.client.plugins.loottracker.LootReceived;
 import net.runelite.http.api.loottracker.LootRecordType;
 import org.junit.Before;
 import org.junit.Test;
@@ -161,6 +162,34 @@ public class KillCountServiceTest
 		when(coreKillCounts.lootTrackerKills(LootRecordType.NPC, "Zulrah")).thenReturn(100);
 		killZulrah();
 		assertEquals(Integer.valueOf(101), zulrahKc());
+	}
+
+	@Test
+	public void savedChatCountBeatsALootTrackerThatRanAhead()
+	{
+		saved.put(ZULRAH_SAVED, 100);
+		lenient().when(coreKillCounts.lootTrackerKills(LootRecordType.NPC, "Zulrah")).thenReturn(103);
+		killZulrah();
+		assertEquals(Integer.valueOf(101), zulrahKc());
+	}
+
+	@Test
+	public void varpBeatsALootTrackerThatRanAhead()
+	{
+		when(client.getVarpValue(VarPlayerID.TOTAL_SNAKEBOSS_KILLS)).thenReturn(101);
+		lenient().when(coreKillCounts.lootTrackerKills(LootRecordType.NPC, "Zulrah")).thenReturn(103);
+		killZulrah();
+		assertEquals(Integer.valueOf(101), zulrahKc());
+	}
+
+	@Test
+	public void raidChestTakesTheChatCountOverTheLootTracker()
+	{
+		when(client.getVarpValue(VarPlayerID.TOTAL_COMPLETED_THEFRACTUREDARCHIVE)).thenReturn(438);
+		lenient().when(coreKillCounts.lootTrackerKills(LootRecordType.EVENT, "Fractured Archive")).thenReturn(440);
+		service.onGameMessage("Your completed Fractured Archive count is: 438.");
+		service.onLootReceived(new LootReceived("Fractured Archive", -1, LootRecordType.EVENT, Collections.emptyList(), 1, null));
+		assertEquals(Integer.valueOf(438), service.getKillCount(LootRecordType.EVENT, "Fractured Archive"));
 	}
 
 	@Test

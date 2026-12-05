@@ -47,7 +47,7 @@ class CoreKillCounts
 		return configManager.getRSProfileConfiguration("personalbest", boss, double.class);
 	}
 
-	// The tracker skips kills with no loot and only knows kills made with it on, so this is a lower bound
+	// Rough at best: it skips kills with no loot and kills made with it off, but can count one chest twice
 	int lootTrackerKills(LootRecordType type, String source)
 	{
 		if (pluginDisabled(LOOT_TRACKER_PLUGIN))

@@ -293,17 +293,21 @@ public class KillCountService
 	// lootOffset is 1 while handling a loot event, the game's own counts may already include that kill
 	private int storedKc(LootRecordType type, String source, int lootOffset)
 	{
-		int kc = coreKillCounts.lootTrackerKills(type, source);
 		if (type == LootRecordType.PLAYER || type == LootRecordType.PICKPOCKET)
 		{
-			return kc;
+			return coreKillCounts.lootTrackerKills(type, source);
 		}
 
 		String boss = cleanBossName(source);
 		Integer varp = BOSS_VARPS.get(boss);
-		kc = Math.max(kc, savedKc(source));
-		kc = Math.max(kc, coreKillCounts.chatCommandsKc(boss) - lootOffset);
-		return varp == null ? kc : Math.max(kc, client.getVarpValue(varp) - lootOffset);
+		int kc = Math.max(savedKc(source), coreKillCounts.chatCommandsKc(boss) - lootOffset);
+		if (varp != null)
+		{
+			kc = Math.max(kc, client.getVarpValue(varp) - lootOffset);
+		}
+
+		// The loot tracker can count one chest twice, so it only fills in when the game hasn't told us
+		return kc > 0 ? kc : coreKillCounts.lootTrackerKills(type, source);
 	}
 
 	public Double getPb(String boss)
