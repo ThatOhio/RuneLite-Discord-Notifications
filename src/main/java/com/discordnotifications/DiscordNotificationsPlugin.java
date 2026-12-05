@@ -18,10 +18,13 @@ import com.google.inject.Provides;
 import net.runelite.api.ChatMessageType;
 import net.runelite.api.GameState;
 import net.runelite.api.events.ActorDeath;
+import net.runelite.api.events.AnimationChanged;
 import net.runelite.api.events.ChatMessage;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.GameTick;
+import net.runelite.api.events.HitsplatApplied;
 import net.runelite.api.events.InteractingChanged;
+import net.runelite.api.events.ProjectileMoved;
 import net.runelite.api.events.ScriptPreFired;
 import net.runelite.api.events.StatChanged;
 import net.runelite.api.events.UsernameChanged;
@@ -157,6 +160,7 @@ public class DiscordNotificationsPlugin extends Plugin
 		lootNotifier.onGameTick();
 		diaryNotifier.onGameTick();
 		killCountNotifier.onGameTick();
+		deathNotifier.onGameTick();
 	}
 
 	@Subscribe
@@ -232,6 +236,24 @@ public class DiscordNotificationsPlugin extends Plugin
 	public void onInteractingChanged(InteractingChanged event)
 	{
 		deathNotifier.onInteractingChanged(event);
+	}
+
+	@Subscribe
+	public void onProjectileMoved(ProjectileMoved event)
+	{
+		deathNotifier.onProjectileMoved(event);
+	}
+
+	@Subscribe
+	public void onAnimationChanged(AnimationChanged event)
+	{
+		deathNotifier.onAnimationChanged(event);
+	}
+
+	@Subscribe
+	public void onHitsplatApplied(HitsplatApplied event)
+	{
+		deathNotifier.onHitsplatApplied(event);
 	}
 
 	@Subscribe
